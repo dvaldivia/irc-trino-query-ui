@@ -71,7 +71,8 @@ export default function Home() {
     setQueryError(null);
 
     try {
-      const result = await apiRequest<QueryResult>("POST", "/api/query", { sql: sqlQuery });
+      const response = await apiRequest("POST", "/api/query", { sql: sqlQuery });
+      const result: QueryResult = await response.json();
       const executionTime = Date.now() - startTime;
 
       setQueryResult(result);

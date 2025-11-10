@@ -116,7 +116,7 @@ export function ResultsTable({ result, isLoading, error }: ResultsTableProps) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  {result.columns.map((col, idx) => (
+                  {(result.columns || []).map((col, idx) => (
                     <TableHead key={idx} className="font-semibold bg-muted/50">
                       <div className="flex flex-col gap-1">
                         <span className="font-mono text-xs">{col.name}</span>

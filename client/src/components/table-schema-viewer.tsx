@@ -10,6 +10,19 @@ interface TableSchemaViewerProps {
   tableName: string | null;
 }
 
+function formatFieldType(type: any): string {
+  if (typeof type === 'string') {
+    return type;
+  }
+  if (typeof type === 'object' && type !== null) {
+    if (type.type) {
+      return type.type;
+    }
+    return JSON.stringify(type);
+  }
+  return String(type);
+}
+
 export function TableSchemaViewer({ schema, isLoading, tableName }: TableSchemaViewerProps) {
   if (isLoading) {
     return (
@@ -76,7 +89,7 @@ export function TableSchemaViewer({ schema, isLoading, tableName }: TableSchemaV
                       <TableRow key={field.id} data-testid={`row-column-${field.name}`}>
                         <TableCell className="font-mono text-sm">{field.name}</TableCell>
                         <TableCell className="font-mono text-sm text-muted-foreground">
-                          {field.type}
+                          {formatFieldType(field.type)}
                         </TableCell>
                         <TableCell>
                           {field.required ? (
